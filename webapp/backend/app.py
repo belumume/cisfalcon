@@ -609,6 +609,6 @@ if FRONTEND.exists():
                 headers=_NOCACHE,
             )
         f = (FRONTEND / path).resolve()
-        if str(f).startswith(str(FRONTEND.resolve())) and f.is_file():
+        if f.is_relative_to(FRONTEND.resolve()) and f.is_file():
             return FileResponse(str(f), headers=_NOCACHE)
         return FileResponse(str(FRONTEND / "index.html"), headers=_NOCACHE)
